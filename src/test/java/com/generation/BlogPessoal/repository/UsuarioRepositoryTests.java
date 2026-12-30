@@ -35,7 +35,7 @@ public class UsuarioRepositoryTests {
 
 		usuarioRepository.save(new Usuario (null, "Ramon Daniel Santos","ramonzito@lovis.com","123456789"));
 
-		usuarioRepository.save(new Usuario (null, "Ene Biachi Santos","BiachiEne@lovis.com","12345mm"));
+		usuarioRepository.save(new Usuario (null, "Ene Biachi Santos","BiachiEne@lovis.com","12345mm789"));
 
 		usuarioRepository.save(new Usuario (null, "Paula pincel Santos","pincel@lovis.com","senha6789"));
 
