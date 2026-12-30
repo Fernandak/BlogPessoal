@@ -13,7 +13,8 @@ import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
-import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.boot.resttestclient.TestRestTemplate;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -23,6 +24,7 @@ import com.generation.BlogPessoal.model.Usuario;
 import com.generation.BlogPessoal.service.UsuarioService;
 
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+@AutoConfigureTestRestTemplate
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -37,7 +39,7 @@ public class UsuarioControllerTest {
 	@Test
 	@Order(1)
 	public void deveCadastrarUmUsuario() {
-		HttpEntity<Usuario> requisicao = new HttpEntity<Usuario>(new Usuario(0L, "Zé Mario", "zemario@ovo.com","ovofrito123"));
+		HttpEntity<Usuario> requisicao = new HttpEntity<Usuario>(new Usuario(null, "Zé Mario", "zemario@ovo.com","ovofrito123"));
 		
 		ResponseEntity<Usuario> resposta = testeRestTemplate.exchange("/usuarios/cadastrar", HttpMethod.POST, requisicao, Usuario.class);
 		assertEquals(HttpStatus.CREATED, resposta.getStatusCode());
@@ -46,8 +48,8 @@ public class UsuarioControllerTest {
 	
 	@Test
 	@Order(2)
-	private void deveAtualizarUmUsuario() {
-		Optional<Usuario> usuarioCreate = usuarioService.cadastrarUsuario(new Usuario(0L, 
+	public void deveAtualizarUmUsuario() {
+		Optional<Usuario> usuarioCreate = usuarioService.cadastrarUsuario(new Usuario(null, 
 				"TinkWink", "tinkwink@telletubies.com.br", 
 				"bolsavermelha"));
 		
@@ -61,10 +63,11 @@ public class UsuarioControllerTest {
 		HttpEntity<Usuario> requisicaoAtualizacao = new HttpEntity<Usuario>(usuarioUpdate);
 		
 		ResponseEntity<Usuario> respostaAtualizacao = testeRestTemplate
-				.withBasicAuth("root", "root")
+				.withBasicAuth("tinkwink@telletubies.com.br", "bolsavermelha")
 				.exchange("/usuarios/atualizar", HttpMethod.PUT, requisicaoAtualizacao, Usuario.class);
 
 		assertEquals(HttpStatus.OK, respostaAtualizacao.getStatusCode());
 	}
 	
 }
+

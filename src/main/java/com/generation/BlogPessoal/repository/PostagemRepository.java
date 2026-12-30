@@ -16,3 +16,4 @@ public interface PostagemRepository extends JpaRepository <PostagemModel,Long> {
 	
 
 
+
