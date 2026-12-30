@@ -33,11 +33,11 @@ public class UsuarioRepositoryTests {
 	@BeforeAll
 	void start() {
 
-		usuarioRepository.save(new Usuario (0L, "Ramon Daniel Santos","ramonzito@lovis.com","123456789"));
+		usuarioRepository.save(new Usuario (null, "Ramon Daniel Santos","ramonzito@lovis.com","123456789"));
 
-		usuarioRepository.save(new Usuario (0L, "Ene Biachi Santos","BiachiEne@lovis.com","12345mm"));
+		usuarioRepository.save(new Usuario (null, "Ene Biachi Santos","BiachiEne@lovis.com","12345mm"));
 
-		usuarioRepository.save(new Usuario (0L, "Paula pincel Santos","pincel@lovis.com","senha6789"));
+		usuarioRepository.save(new Usuario (null, "Paula pincel Santos","pincel@lovis.com","senha6789"));
 
 	}
 
@@ -57,7 +57,7 @@ public class UsuarioRepositoryTests {
 		List<Usuario> listaDeUsuarios = usuarioRepository.findAllByNomeContainingIgnoreCase("Santos");
 		assertEquals(3, listaDeUsuarios.size());
 		assertTrue (listaDeUsuarios.get(0).getNome().equals("Ramon Daniel Santos"));
-		assertTrue (listaDeUsuarios.get(1).getNome().equals("Ene Bianchi Santos"));
+		assertTrue (listaDeUsuarios.get(1).getNome().equals("Ene Biachi Santos"));
 		assertTrue (listaDeUsuarios.get(2).getNome().equals("Paula pincel Santos"));
 	}
 	@AfterAll
