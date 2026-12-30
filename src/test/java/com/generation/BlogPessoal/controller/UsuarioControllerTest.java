@@ -63,7 +63,7 @@ public class UsuarioControllerTest {
 		HttpEntity<Usuario> requisicaoAtualizacao = new HttpEntity<Usuario>(usuarioUpdate);
 		
 		ResponseEntity<Usuario> respostaAtualizacao = testeRestTemplate
-				.withBasicAuth("root", "root")
+				.withBasicAuth("tinkwink@telletubies.com.br", "bolsavermelha")
 				.exchange("/usuarios/atualizar", HttpMethod.PUT, requisicaoAtualizacao, Usuario.class);
 
 		assertEquals(HttpStatus.OK, respostaAtualizacao.getStatusCode());
