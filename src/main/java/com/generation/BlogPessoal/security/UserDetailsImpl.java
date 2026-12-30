@@ -4,6 +4,7 @@ import java.util.Collection;
 import java.util.List;
 
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.generation.BlogPessoal.model.Usuario;
@@ -18,6 +19,7 @@ public class UserDetailsImpl implements UserDetails {
 	public UserDetailsImpl(Usuario usuario) {
 		this.userName = usuario.getUsuario();
 		this.password = usuario.getSenha();
+		this.authorities = List.of(new SimpleGrantedAuthority("ROLE_USER"));
 	}
 	
 	public UserDetailsImpl() {	}
